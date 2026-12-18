@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IP Address Guide — Public IP, Geolocation, VPNs &amp; WebRTC</title>
+<meta name="description" content="Learn how public IP addresses work, how IP geolocation is calculated, what proxy/VPN/Tor flags mean, and how WebRTC can expose a local IP.">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="container">
+    <a class="brand" href="index.html"><span class="brand-mark">IP</span>IPCheck</a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Checker</a>
+      <a href="guide.html" aria-current="page">Guide</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <button class="theme-btn" id="theme-toggle" type="button">◐ Theme</button>
+    </nav>
+  </div>
+</header>
+
+<main class="container prose">
+  <h1>IP addresses, explained without the jargon</h1>
+  <p>Every device that joins the internet needs an address. That address is how servers, apps, and websites know where to send data. This guide explains the parts of an IP address that matter for privacy, troubleshooting, and understanding what an IP checker can — and cannot — tell you.</p>
+
+  <h2>What is an IP address?</h2>
+  <p>An Internet Protocol address is a numeric label assigned to a device or network interface. IPv4 addresses look like <strong>203.0.113.42</strong> and are 32 bits long. IPv6 addresses look like <strong>2001:db8::1</strong> and are 128 bits long. IPv6 exists because IPv4 ran out of unique addresses.</p>
+  <p>Most home networks use a private IPv4 address internally, such as <strong>192.168.1.20</strong>. Your router translates that private address to a single public IP through NAT. Websites only see the public address, not the private one.</p>
+
+  <h2>Public vs private IP addresses</h2>
+  <p>Private ranges are reserved for local networks: <strong>10.0.0.0/8</strong>, <strong>172.16.0.0/12</strong>, and <strong>192.168.0.0/16</strong>. A public IP is globally routable. If an IP checker returns a private address, it usually means the request never left your local network, a proxy intercepted it, or the API returned a reserved range by mistake.</p>
+
+  <h2>How IP geolocation works</h2>
+  <p>IP geolocation does not use GPS. Providers build databases that map IP ranges to organizations, cities, and countries. They combine regional internet registry records, ISP submissions, network latency measurements, and historical data. That is why country-level results are usually reliable but city-level results can be off by tens or hundreds of kilometres.</p>
+  <p>Mobile networks are especially coarse. A phone in one city may be routed through a carrier gateway in another city, and the IP database will report the gateway’s location. VPNs, corporate proxies, and cloud hosting make the result even less personal: the address may belong to a datacenter in a completely different country.</p>
+
+  <h2>What the security flags mean</h2>
+  <p><strong>Proxy</strong> means the address is known to forward traffic on behalf of another device. <strong>VPN</strong> means it belongs to a virtual private network provider. <strong>Tor</strong> means it is a Tor exit node. <strong>Hosting</strong> means the address is assigned to a datacenter rather than a residential or mobile ISP. <strong>Anonymous</strong> is a broader provider flag for privacy-preserving networks.</p>
+  <p>These flags are useful context, not proof. A shared VPN IP can be used by thousands of people, and a residential IP can still be misused. Treat the risk score as a quick signal and combine it with other evidence when it matters.</p>
+
+  <h2>How WebRTC can reveal a local IP</h2>
+  <p>WebRTC is the browser technology behind real-time audio and video. To connect peers, browsers can gather network candidates, including local IP addresses, through STUN. On some networks and browser configurations, a website can see a private IP such as <strong>192.168.1.20</strong> even when the public IP is hidden behind a VPN.</p>
+  <p>IPCheck runs a local WebRTC candidate check and reports what it finds. If it says “No local IP exposed,” your browser did not reveal a private address during the check. If it shows a private address, consider disabling WebRTC or using a browser extension that restricts it when you need to hide your local network details.</p>
+
+  <h2>How to reduce what you expose</h2>
+  <ul>
+    <li>Use HTTPS everywhere. It protects page content but does not hide your IP from the destination server.</li>
+    <li>Use a reputable VPN if you need to change your public IP. Understand that the VPN provider can still see your traffic.</li>
+    <li>Disable WebRTC or use a browser that limits local candidate exposure when privacy matters.</li>
+    <li>Block third-party cookies and review site permissions regularly.</li>
+    <li>Remember that IP geolocation is approximate. Do not use it to verify a person’s exact physical location.</li>
+  </ul>
+
+  <div class="ad-slot" aria-label="Advertisement">
+    <span class="ad-label">Advertisement</span>
+    <div class="ad-placeholder">Ad space — replace with your AdSense unit after approval</div>
+  </div>
+
+  <h2>Glossary</h2>
+  <p><strong>ASN</strong> — Autonomous System Number. Identifies the network that announces an IP range. <strong>ISP</strong> — Internet Service Provider. <strong>Reverse DNS</strong> — a lookup that maps an IP back to a hostname. <strong>STUN</strong> — a protocol used by WebRTC to discover public-facing network addresses. <strong>NAT</strong> — Network Address Translation, the process that lets many private devices share one public IP.</p>
+</main>
+
+<footer class="footer">
+  <div class="container footer-grid">
+    <div><a class="brand" href="index.html"><span class="brand-mark">IP</span>IPCheck</a><p class="muted small">Real-time IP and connection intelligence, running entirely in your browser.</p></div>
+    <div><h3>Product</h3><a href="index.html">IP Checker</a><a href="guide.html">Guide</a></div>
+    <div><h3>Company</h3><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+    <div><h3>Legal</h3><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
+  </div>
+  <div class="container footer-bottom"><span>© <span id="year"></span> IPCheck</span><span>No server-side logging.</span></div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

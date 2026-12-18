@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About IPCheck — Browser-Only IP Intelligence</title>
+<meta name="description" content="IPCheck is a static, browser-only IP lookup tool. Learn what it does, how it works, and how it is funded.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="container">
+    <a class="brand" href="index.html"><span class="brand-mark">IP</span>IPCheck</a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Checker</a><a href="guide.html">Guide</a>
+      <a href="about.html" aria-current="page">About</a><a href="contact.html">Contact</a>
+      <button class="theme-btn" id="theme-toggle" type="button">◐ Theme</button>
+    </nav>
+  </div>
+</header>
+<main class="container prose">
+  <h1>About IPCheck</h1>
+  <p>IPCheck is a small, static website that answers a simple question: “What does the internet see when I connect?” It is built to be fast, transparent, and usable without an account.</p>
+
+  <h2>What we do</h2>
+  <p>The site calls public IP geolocation APIs from your browser and presents the result in a readable dashboard. It also runs a local WebRTC check, displays browser connection details, and lets you look up other IP addresses. Everything runs client-side; there is no application server that receives your IP.</p>
+
+  <h2>How it is funded</h2>
+  <p>IPCheck is free to use. In the future, display advertising may fund hosting and development. Ad slots are clearly labelled and placed below the main results so they do not interfere with the tool. We do not sell personal information.</p>
+
+  <h2>Independence</h2>
+  <p>The tool is not affiliated with any ISP, VPN provider, or IP database vendor. Provider names are shown only to explain which API returned the data. Results can differ between providers because their databases differ.</p>
+
+  <h2>Contact</h2>
+  <p>Questions, corrections, or partnership requests: <a href="contact.html">contact page</a>.</p>
+</main>
+<footer class="footer">
+  <div class="container footer-grid">
+    <div><a class="brand" href="index.html"><span class="brand-mark">IP</span>IPCheck</a><p class="muted small">Real-time IP and connection intelligence, running entirely in your browser.</p></div>
+    <div><h3>Product</h3><a href="index.html">IP Checker</a><a href="guide.html">Guide</a></div>
+    <div><h3>Company</h3><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+    <div><h3>Legal</h3><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
+  </div>
+  <div class="container footer-bottom"><span>© <span id="year"></span> IPCheck</span><span>No server-side logging.</span></div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

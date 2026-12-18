@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IP Check — Real-Time IP, Security & Connection Intelligence</title>
+<meta name="description" content="Check your public IP address in real time. See geolocation, ISP, ASN, proxy/VPN signals, WebRTC local IP exposure, and browser connection details — all in your browser.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0a0c16">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container">
+    <a class="brand" href="index.html"><span class="brand-mark">IP</span>IPCheck</a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html" aria-current="page">Checker</a>
+      <a href="guide.html">Guide</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle color theme">◐ Theme</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero container">
+    <div>
+      <span class="pill" id="status-pill"><i class="dot"></i><span id="status-text">Connecting…</span></span>
+      <h1>Your connection,<br><span class="grad">decoded in real time.</span></h1>
+      <p class="lead">See your public IP, network security signals, and browser exposure the moment the page loads. No sign-up. No server-side logging.</p>
+      <div class="cta-row">
+        <button id="refresh-btn" class="btn primary" type="button">Refresh</button>
+        <a href="#lookup" class="btn">Check another IP</a>
+      </div>
+      <p class="tiny" id="last-updated">—</p>
+    </div>
+
+    <div class="card ip-card">
+      <div class="ip-card-head">
+        <span class="label">Public IP</span>
+        <button id="copy-btn" class="icon-btn" type="button" aria-label="Copy IP address">Copy</button>
+      </div>
+      <div class="ip-display" id="ip-value">—</div>
+      <div class="ip-meta">
+        <span id="country-value">—</span>
+        <span id="source-value" class="muted"></span>
+      </div>
+      <div class="ip-foot">
+        <span class="pill small" id="risk-pill">Risk —</span>
+        <span class="muted small">Fetched from your browser</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="container" aria-label="IP details">
+    <div class="stats">
+      <div class="stat"><span class="label">City</span><strong id="city-value">—</strong></div>
+      <div class="stat"><span class="label">Region</span><strong id="region-value">—</strong></div>
+      <div class="stat"><span class="label">Country</span><strong id="country-stat">—</strong></div>
+      <div class="stat"><span class="label">ISP</span><strong id="isp-value">—</strong></div>
+      <div class="stat"><span class="label">ASN</span><strong id="asn-value">—</strong></div>
+      <div class="stat"><span class="label">Timezone</span><strong id="timezone-value">—</strong></div>
+      <div class="stat"><span class="label">Local time</span><strong id="localtime-value">—</strong></div>
+      <div class="stat"><span class="label">Coordinates</span><strong id="coords-value">—</strong></div>
+      <div class="stat"><span class="label">Currency</span><strong id="currency-value">—</strong></div>
+    </div>
+  </section>
+
+  <section class="container two-col">
+    <div class="card">
+      <div class="card-head">
+        <h2>Network security signals</h2>
+        <span class="muted small">Provider flags</span>
+      </div>
+      <div class="badges" id="badges"></div>
+      <div class="meter" aria-hidden="true"><i id="risk-bar"></i></div>
+      <div class="meter-labels">
+        <span>Low risk</span>
+        <span id="risk-value">—</span>
+        <span>High risk</span>
+      </div>
+      <p class="muted small" style="margin-top:12px">Risk is a heuristic score from proxy, VPN, Tor, hosting, and anonymity flags reported by the lookup provider. It is not a guarantee.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>Browser &amp; connection</h2></div>
+      <dl class="kv">
+        <div><dt>User agent</dt><dd id="ua-value">—</dd></div>
+        <div><dt>Platform</dt><dd id="platform-value">—</dd></div>
+        <div><dt>Language</dt><dd id="language-value">—</dd></div>
+        <div><dt>Screen</dt><dd id="screen-value">—</dd></div>
+        <div><dt>Network</dt><dd id="online-value">—</dd></div>
+        <div><dt>Connection</dt><dd id="conn-value">—</dd></div>
+        <div><dt>Local IP (WebRTC)</dt><dd id="webrtc-value">Checking…</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="lookup" class="container">
+    <div class="card lookup-card">
+      <h2>Check any IP address</h2>
+      <form id="lookup-form" class="lookup-form" autocomplete="off">
+        <input id="lookup-input" type="text" placeholder="e.g. 8.8.8.8 or 2001:4860:4860::8888" aria-label="IP address">
+        <button class="btn primary" type="submit">Check IP</button>
+        <button class="btn" id="my-ip-btn" type="button">My IP</button>
+      </form>
+      <p class="muted small">Lookups run from your browser to public geolocation APIs. We never send your IP to our own server.</p>
+      <div id="error-box" class="error-box hidden" role="alert"></div>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="card">
+      <div class="card-head">
+        <h2>Recent lookups</h2>
+        <button id="clear-history" class="link-btn" type="button">Clear</button>
+      </div>
+      <div class="chips" id="history"></div>
+    </div>
+  </section>
+
+  <div class="container">
+    <aside class="ad-slot" aria-label="Advertisement">
+      <span class="ad-label">Advertisement</span>
+      <div class="ad-placeholder">Ad space — replace with your AdSense unit after approval</div>
+    </aside>
+  </div>
+
+  <section class="container prose">
+    <h2>What this tool shows you</h2>
+    <p>IPCheck turns the network metadata your browser already exposes into a readable dashboard. It combines a public IP lookup with local browser checks, so you can see both what the internet sees about you and what your browser might leak.</p>
+    <div class="feature-grid">
+      <div class="feature"><h3>Real-time IP lookup</h3><p>Fetches your current public IP on page load and refreshes when you return to the tab or reconnect.</p></div>
+      <div class="feature"><h3>Multi-provider fallback</h3><p>Uses ipwho.is first, then ipapi.co, ipinfo.io, and freeipapi.com if a provider is unavailable.</p></div>
+      <div class="feature"><h3>Security signals</h3><p>Shows proxy, VPN, Tor, hosting/datacenter, and anonymous flags with a heuristic risk score.</p></div>
+      <div class="feature"><h3>WebRTC exposure</h3><p>Runs a local STUN check to show whether your browser reveals a local IP address.</p></div>
+      <div class="feature"><h3>Manual lookup</h3><p>Check any IPv4 or IPv6 address and share the result with a direct link.</p></div>
+      <div class="feature"><h3>No server logs</h3><p>The site is static. Your IP is sent to the public APIs, not stored on our server.</p></div>
+    </div>
+
+    <h2>How the check works</h2>
+    <ol class="steps">
+      <li>Your browser requests a public IP data endpoint. The API sees the source IP of that request.</li>
+      <li>The API returns location, ISP, ASN, timezone, currency, and security flags.</li>
+      <li>The page normalizes the response and falls back to another provider if the first fails.</li>
+      <li>A local WebRTC check looks for a private IP candidate and reports whether anything was exposed.</li>
+    </ol>
+
+    <h2>Frequently asked questions</h2>
+    <details><summary>What is my public IP address?</summary><p>Your public IP is the address that websites and online services see when you connect. It is assigned by your ISP or mobile carrier and is usually shared with other customers on the same network.</p></details>
+    <details><summary>How accurate is IP geolocation?</summary><p>Country-level accuracy is usually high. City-level accuracy is often approximate because the database maps the ISP’s regional gateway, not your physical device. A VPN or corporate proxy can make the reported city completely different from where you are.</p></details>
+    <details><summary>Why does my city look wrong?</summary><p>Mobile carriers and large ISPs route traffic through regional hubs. The geolocation database may assign your IP block to that hub city. This is a limitation of IP-based location, not a failure of the check.</p></details>
+    <details><summary>What do proxy, VPN, Tor, and hosting flags mean?</summary><p>These are signals from the lookup provider. A proxy flag means the IP is known to forward traffic. VPN means it belongs to a virtual private network. Tor means it is a Tor exit node. Hosting means it belongs to a datacenter rather than a residential ISP.</p></details>
+    <details><summary>Does this site store my IP?</summary><p>No. The site is static and has no backend that logs requests. Your IP is sent directly from your browser to the public geolocation APIs listed in the privacy policy. Recent lookups are stored only in your browser’s localStorage and never leave your device.</p></details>
+    <details><summary>Why do different providers show different results?</summary><p>Each provider maintains its own IP-to-location database and updates it on a different schedule. Small differences in city, ISP name, or ASN are normal. IPCheck uses the first provider that responds successfully.</p></details>
+    <details><summary>Is the risk score a virus scan?</summary><p>No. It is a simple heuristic based on proxy, VPN, Tor, hosting, and anonymity flags. It does not scan your device, inspect traffic, or check malware databases.</p></details>
+  </section>
+
+  <div class="container">
+    <aside class="ad-slot" aria-label="Advertisement">
+      <span class="ad-label">Advertisement</span>
+      <div class="ad-placeholder">Ad space — replace with your AdSense unit after approval</div>
+    </aside>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand" href="index.html"><span class="brand-mark">IP</span>IPCheck</a>
+      <p class="muted small">Real-time IP and connection intelligence, running entirely in your browser.</p>
+    </div>
+    <div>
+      <h3>Product</h3>
+      <a href="index.html">IP Checker</a>
+      <a href="guide.html">Guide</a>
+    </div>
+    <div>
+      <h3>Company</h3>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div>
+      <h3>Legal</h3>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© <span id="year"></span> IPCheck</span>
+    <span>No server-side logging.</span>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
